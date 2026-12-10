@@ -1,4 +1,3 @@
-"""Dialog for adding and editing inventory products."""
 import tkinter as tk
 from tkinter import ttk
 

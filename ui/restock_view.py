@@ -1,4 +1,3 @@
-"""Restock registration and searchable history."""
 import tkinter as tk
 from tkinter import ttk, messagebox, simpledialog
 

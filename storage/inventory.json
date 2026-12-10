@@ -5,7 +5,7 @@
             "name": "Laptop",
             "description": "Business electronic device for office use.",
             "price": "1249.00",
-            "quantity": 12,
+            "quantity": 24,
             "category_id": "85d775df-8390-489b-9d7c-5e60260056a5",
             "low_stock_threshold": 3
         },
@@ -637,6 +637,12 @@
             "item_id": "0ab0c44a-ed70-405c-b067-8880776633ad",
             "quantity_added": 1,
             "timestamp": "2026-12-10T12:48:18"
+        },
+        {
+            "restock_id": "1d7eef4b-1d69-4f25-946c-580f9ceeb7d9",
+            "item_id": "95ae1388-cfec-4532-bae3-0be61a425fde",
+            "quantity_added": 12,
+            "timestamp": "2026-12-10T19:37:27"
         }
     ]
 }

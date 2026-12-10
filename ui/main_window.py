@@ -1,4 +1,3 @@
-"""Main application window and page navigation."""
 import tkinter as tk
 from tkinter import messagebox, ttk
 
@@ -10,7 +9,6 @@ from ui.restock_view import RestockView
 
 
 class MainWindow(tk.Tk):
-    """Coordinate navigation, persistence, and inventory views."""
 
     def __init__(self, inventory, storage):
         super().__init__()
@@ -69,7 +67,6 @@ class MainWindow(tk.Tk):
                         padding=(12, 8))
 
     def refresh_all(self):
-        """Refresh visible and cached views after a successful change."""
         for child in self.page_area.winfo_children():
             if hasattr(child, "refresh"):
                 child.refresh()
@@ -86,7 +83,6 @@ class MainWindow(tk.Tk):
         view.refresh()
 
     def save(self):
-        """Persist the current inventory and refresh all derived views."""
         try:
             self.storage.save_data(self.inventory)
         except (OSError, ValueError, TypeError) as error:

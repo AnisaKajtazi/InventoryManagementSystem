@@ -1,4 +1,3 @@
-"""Product search, filtering, and CRUD view."""
 import tkinter as tk
 from tkinter import ttk, messagebox
 

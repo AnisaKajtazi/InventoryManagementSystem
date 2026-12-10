@@ -1,4 +1,3 @@
-
 from models.item import Item
 from models.category import Category
 from models.restock import Restock
@@ -6,10 +5,6 @@ from decimal import Decimal
 
 
 class Inventory:
-    """
-    Main service class responsible for managing
-    products, categories, stock and restock history.
-    """
 
     def __init__(self, items=None, categories=None, restock_history=None):
 
@@ -38,7 +33,6 @@ class Inventory:
 
 
     def add_item(self, item):
-        """Add a new product to the inventory."""
 
         if not isinstance(item, Item):
             raise TypeError("Expected an Item object.")
@@ -54,17 +48,14 @@ class Inventory:
         return item
 
     def get_item(self, item_id):
-        """Get a product using its ID."""
 
         return self.items.get(item_id)
 
     def get_all_items(self):
-        """Return all products."""
 
         return list(self.items.values())
 
     def update_item(self, item_id, **kwargs):
-        """Update the details of an existing product."""
 
         item = self.get_item(item_id)
 
@@ -84,7 +75,6 @@ class Inventory:
         return item
 
     def delete_item(self, item_id):
-        """Delete a product from the inventory."""
 
         item = self.get_item(item_id)
 
@@ -104,7 +94,6 @@ class Inventory:
         return True
 
     def search_items(self, search_term):
-        """Search products by name or description."""
 
         if not isinstance(search_term, str):
             raise TypeError("Search term must be text.")
@@ -125,7 +114,6 @@ class Inventory:
 
 
     def add_category(self, category):
-        """Add a new category."""
 
         if not isinstance(category, Category):
             raise TypeError("Expected a Category object.")
@@ -142,17 +130,14 @@ class Inventory:
         return category
 
     def get_category(self, category_id):
-        """Get a category using its ID."""
 
         return self.categories.get(category_id)
 
     def get_all_categories(self):
-        """Return all categories."""
 
         return list(self.categories.values())
 
     def update_category(self, category_id, **kwargs):
-        """Update an existing category."""
 
         category = self.get_category(category_id)
 
@@ -177,7 +162,6 @@ class Inventory:
         return category
 
     def delete_category(self, category_id):
-        """Delete a category if no products use it."""
 
         category = self.get_category(category_id)
 
@@ -195,7 +179,6 @@ class Inventory:
         return True
 
     def get_items_by_category(self, category_id):
-        """Return all products belonging to a category."""
 
         if category_id not in self.categories:
             raise ValueError("Category not found.")
@@ -208,7 +191,6 @@ class Inventory:
 
 
     def increase_stock(self, item_id, amount):
-        """Increase the stock quantity of a product."""
 
         item = self.get_item(item_id)
 
@@ -220,7 +202,6 @@ class Inventory:
         return item.quantity
 
     def decrease_stock(self, item_id, amount):
-        """Decrease the stock quantity of a product."""
 
         item = self.get_item(item_id)
 
@@ -232,7 +213,6 @@ class Inventory:
         return item.quantity
 
     def get_low_stock_items(self):
-        """Return products that have low stock."""
 
         return [
             item
@@ -241,7 +221,6 @@ class Inventory:
         ]
 
     def get_inventory_summary(self):
-        """Return general inventory statistics."""
 
         total_products = len(self.items)
         total_categories = len(self.categories)
@@ -271,7 +250,6 @@ class Inventory:
 
 
     def restock_item(self, item_id, quantity_added):
-        """Restock a product and record the transaction."""
 
         item = self.get_item(item_id)
 
@@ -290,7 +268,6 @@ class Inventory:
         return restock
 
     def get_restock_history(self, item_id=None):
-        """Return all restock records or records for one product."""
 
         if item_id is not None and item_id not in self.items:
             raise ValueError("Product not found.")
@@ -312,7 +289,6 @@ class Inventory:
 
 
     def to_dict(self):
-        """Convert the entire inventory into dictionaries."""
 
         return {
             "items": [
@@ -333,7 +309,6 @@ class Inventory:
 
     @classmethod
     def from_dict(cls, data):
-        """Create an Inventory object from dictionary data."""
 
         items = [
             Item.from_dict(item_data)

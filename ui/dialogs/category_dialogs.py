@@ -1,4 +1,3 @@
-"""Reusable category creation and editing dialog."""
 import tkinter as tk
 from tkinter import ttk, messagebox
 

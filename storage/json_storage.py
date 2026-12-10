@@ -1,13 +1,9 @@
-
 import json
 from pathlib import Path
 
 
 class JSONStorage:
-    """
-    Handles reading and writing inventory data
-    using a JSON file.
-    """
+
 
     def __init__(self, file_path=None):
 
@@ -19,7 +15,6 @@ class JSONStorage:
         self.file_path.parent.mkdir(parents=True, exist_ok=True)
 
     def _get_empty_data(self):
-        """Return the default empty inventory structure."""
 
         return {
             "items": [],
@@ -28,12 +23,7 @@ class JSONStorage:
         }
 
     def load_data(self):
-        """
-        Load inventory data from the JSON file.
-
-        If the file does not exist, create it
-        with an empty inventory structure.
-        """
+        
 
         if not self.file_path.exists():
             empty_data = self._get_empty_data()
@@ -72,12 +62,7 @@ class JSONStorage:
         return data
 
     def save_data(self, data):
-        """
-        Save inventory data to the JSON file.
 
-        Accepts either an Inventory object
-        or a dictionary.
-        """
 
         if hasattr(data, "to_dict") and callable(data.to_dict):
             data = data.to_dict()

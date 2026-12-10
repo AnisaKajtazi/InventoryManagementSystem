@@ -1,4 +1,3 @@
-"""Small reusable Tkinter helpers shared by application pages."""
 import tkinter as tk
 from tkinter import ttk
 

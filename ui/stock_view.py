@@ -1,4 +1,3 @@
-"""Stock level monitoring and adjustments."""
 import tkinter as tk
 from tkinter import ttk, messagebox, simpledialog
 
