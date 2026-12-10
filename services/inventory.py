@@ -36,9 +36,6 @@ class Inventory:
             if record.item_id not in self.items:
                 raise ValueError("Restock history refers to a missing product.")
 
-    # ==========================================
-    # PRODUCT MANAGEMENT
-    # ==========================================
 
     def add_item(self, item):
         """Add a new product to the inventory."""
@@ -94,7 +91,6 @@ class Inventory:
         if item is None:
             raise ValueError("Product not found.")
 
-        # Preserve historical restock records.
         if any(
             restock.item_id == item_id
             for restock in self.restock_history
@@ -127,9 +123,6 @@ class Inventory:
             )
         ]
 
-    # ==========================================
-    # CATEGORY MANAGEMENT
-    # ==========================================
 
     def add_category(self, category):
         """Add a new category."""
@@ -213,9 +206,6 @@ class Inventory:
             if item.category_id == category_id
         ]
 
-    # ==========================================
-    # STOCK MANAGEMENT
-    # ==========================================
 
     def increase_stock(self, item_id, amount):
         """Increase the stock quantity of a product."""
@@ -279,9 +269,6 @@ class Inventory:
             "total_inventory_value": total_inventory_value
         }
 
-    # ==========================================
-    # RESTOCK MANAGEMENT
-    # ==========================================
 
     def restock_item(self, item_id, quantity_added):
         """Restock a product and record the transaction."""
@@ -291,16 +278,13 @@ class Inventory:
         if item is None:
             raise ValueError("Product not found.")
 
-        # Create a new restock record.
         restock = Restock(
             item_id=item_id,
             quantity_added=quantity_added
         )
 
-        # Increase the product stock.
         item.increase_stock(quantity_added)
 
-        # Save the restock record in history.
         self.restock_history.append(restock)
 
         return restock
@@ -326,9 +310,6 @@ class Inventory:
             reverse=True
         )
 
-    # ==========================================
-    # DATA CONVERSION
-    # ==========================================
 
     def to_dict(self):
         """Convert the entire inventory into dictionaries."""

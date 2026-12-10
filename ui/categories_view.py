@@ -22,6 +22,7 @@ class CategoriesView(tk.Frame):
         ttk.Button(actions, text="Edit selected", command=self.edit_category).pack(side="left")
         ttk.Button(actions, text="View products", command=self.view_products).pack(side="left", padx=8)
         ttk.Button(actions, text="Delete selected", command=self.delete_category).pack(side="left")
+        self.table.bind("<Double-1>", lambda _event: self.edit_category())
 
     def refresh(self):
         clear_table(self.table)
@@ -56,7 +57,8 @@ class CategoriesView(tk.Frame):
         if dialog.result:
             try:
                 self.app.inventory.update_category(category.category_id,
-                    name=category.name, description=category.description)
+                    name=dialog.result.name,
+                    description=dialog.result.description)
                 self.app.save()
             except ValueError as error:
                 messagebox.showerror("Could not update category", str(error), parent=self)

@@ -110,7 +110,6 @@ class JSONStorage:
                     ensure_ascii=False
                 )
 
-            # Replace the original file after successful writing.
             temp_file.replace(self.file_path)
 
         except (OSError, TypeError, ValueError):

@@ -5,7 +5,7 @@
             "name": "Laptop",
             "description": "Business electronic device for office use.",
             "price": "1249.00",
-            "quantity": 7,
+            "quantity": 12,
             "category_id": "85d775df-8390-489b-9d7c-5e60260056a5",
             "low_stock_threshold": 3
         },
@@ -32,7 +32,7 @@
             "name": "Tablet",
             "description": "Business electronic device for office use.",
             "price": "499.00",
-            "quantity": 4,
+            "quantity": 12,
             "category_id": "85d775df-8390-489b-9d7c-5e60260056a5",
             "low_stock_threshold": 3
         },
@@ -446,6 +446,11 @@
             "category_id": "30279bdc-563f-4187-b2da-88f52d239048",
             "name": "Cables and Adapters",
             "description": "Connectivity cable or adapter."
+        },
+        {
+            "category_id": "f17ac3ff-b906-4715-be14-6c6e5df6d284",
+            "name": "test",
+            "description": ""
         }
     ],
     "restock_history": [
@@ -628,6 +633,24 @@
             "item_id": "8d14741c-c74e-4dee-bfca-d340e901c2ba",
             "quantity_added": 19,
             "timestamp": "2026-11-09T13:48:56"
+        },
+        {
+            "restock_id": "ed1d0ceb-67fb-428b-9947-c8483064607c",
+            "item_id": "0ab0c44a-ed70-405c-b067-8880776633ad",
+            "quantity_added": 7,
+            "timestamp": "2026-12-10T12:47:26"
+        },
+        {
+            "restock_id": "ccc60641-0a89-49c8-b54f-b292fbeefd0b",
+            "item_id": "95ae1388-cfec-4532-bae3-0be61a425fde",
+            "quantity_added": 1,
+            "timestamp": "2026-12-10T12:47:51"
+        },
+        {
+            "restock_id": "b2832f5e-535d-4411-b58e-eeefe9e315aa",
+            "item_id": "0ab0c44a-ed70-405c-b067-8880776633ad",
+            "quantity_added": 1,
+            "timestamp": "2026-12-10T12:48:18"
         }
     ]
 }
