@@ -391,19 +391,10 @@
             "item_id": "7993e056-ce61-40bc-a43b-77dfccea88fb",
             "name": "DisplayPort Cable",
             "description": "Connectivity cable or adapter.",
-            "price": "14.90",
+            "price": "14.95",
             "quantity": 2,
             "category_id": "30279bdc-563f-4187-b2da-88f52d239048",
             "low_stock_threshold": 4
-        },
-        {
-            "item_id": "34dc84e5-cc6f-4df4-970d-0f99a90d283d",
-            "name": "Power Adapter",
-            "description": "Connectivity cable or adapter.",
-            "price": "39.90",
-            "quantity": 7,
-            "category_id": "30279bdc-563f-4187-b2da-88f52d239048",
-            "low_stock_threshold": 3
         }
     ],
     "categories": [
@@ -446,11 +437,6 @@
             "category_id": "30279bdc-563f-4187-b2da-88f52d239048",
             "name": "Cables and Adapters",
             "description": "Connectivity cable or adapter."
-        },
-        {
-            "category_id": "f17ac3ff-b906-4715-be14-6c6e5df6d284",
-            "name": "test",
-            "description": ""
         }
     ],
     "restock_history": [

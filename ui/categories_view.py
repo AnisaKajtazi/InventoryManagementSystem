@@ -12,6 +12,8 @@ class CategoriesView(tk.Frame):
         self.app = app
         bar = ttk.Frame(self)
         bar.pack(fill="x", pady=(0, 14))
+        ttk.Button(bar, text="Edit selected", command=self.edit_category).pack(side="right", padx=(0, 8))
+        ttk.Button(bar, text="Delete selected", command=self.delete_category).pack(side="right", padx=(0, 8))
         ttk.Button(bar, text="＋ Add category", style="Primary.TButton", command=self.add_category).pack(side="right")
         frame, self.table = make_table(self, ("id", "name", "description", "count"),
             ("Category ID", "Name", "Description", "Products"),
@@ -19,9 +21,7 @@ class CategoriesView(tk.Frame):
         frame.pack(fill="both", expand=True)
         actions = ttk.Frame(self)
         actions.pack(fill="x", pady=12)
-        ttk.Button(actions, text="Edit selected", command=self.edit_category).pack(side="left")
         ttk.Button(actions, text="View products", command=self.view_products).pack(side="left", padx=8)
-        ttk.Button(actions, text="Delete selected", command=self.delete_category).pack(side="left")
         self.table.bind("<Double-1>", lambda _event: self.edit_category())
 
     def refresh(self):

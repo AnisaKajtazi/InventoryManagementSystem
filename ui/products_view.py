@@ -25,16 +25,14 @@ class ProductsView(tk.Frame):
         self.status_filter.pack(side="left")
         self.status_filter.bind("<<ComboboxSelected>>", lambda _e: self.refresh())
         ttk.Button(toolbar, text="Clear", command=self.clear_filters).pack(side="left", padx=7)
+        ttk.Button(toolbar, text="Edit selected", command=self.edit_product).pack(side="right", padx=(0, 8))
+        ttk.Button(toolbar, text="Delete selected", command=self.delete_product).pack(side="right", padx=(0, 8))
         ttk.Button(toolbar, text="＋ Add product", style="Primary.TButton",
                    command=self.add_product).pack(side="right")
         frame, self.table = make_table(self, ("id", "name", "category", "description", "price", "qty", "status"),
                                        ("ID", "Product", "Category", "Description", "Price", "Qty", "Status"),
                                        {"id": 90, "name": 160, "category": 125, "description": 240, "price": 85, "qty": 60, "status": 90})
         frame.pack(fill="both", expand=True)
-        actions = ttk.Frame(self)
-        actions.pack(fill="x", pady=12)
-        ttk.Button(actions, text="Edit selected", command=self.edit_product).pack(side="left")
-        ttk.Button(actions, text="Delete selected", command=self.delete_product).pack(side="left", padx=8)
         self.table.bind("<Double-1>", lambda _e: self.edit_product())
 
     def clear_filters(self):
